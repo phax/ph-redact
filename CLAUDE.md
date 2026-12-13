@@ -77,3 +77,7 @@ attachments) stay literal.
 - **DDD** — Document Details Determinator for format auto-detection and envelope unwrapping
 - **picocli** — CLI argument parsing
 - **JUnit 4** — Test framework (not JUnit 5)
+
+## Runtime Version
+
+The library version is available at runtime via `com.helger.xml.redact.CRedactVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via ph-commons `BuildVersionInfo.readFromClassPath` from `ph-redact/src/main/resources/ph-redact-version.properties`. That file is filtered by Maven (`${project.version}`, `${maven.build.timestamp}`); `ph-redact/pom.xml` filters all `*.properties` resources, so do not add `.properties` files there containing `${...}` or `@...@` that must stay literal.
