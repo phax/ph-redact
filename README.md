@@ -176,7 +176,7 @@ This is a multi-module Maven project:
 
 ## Building
 
-Requires Java 17+ and Maven.
+Requires Java 21+ and Maven.
 
 ```bash
 mvn clean package
@@ -205,20 +205,31 @@ Apache License, Version 2.0
 
 ## News and Noteworthy
 
-v1.1.1 - work in progress
+v2.0.0 - 2026-12-14
+* Requires Java 21 as the minimum version
 * Requires at least ph-commons 12.9.2
+* Updated to DDD 1.0.0
 * Added the new class `CRedactVersion` in `ph-redact` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-redact-version.properties`
 
 v1.1.0 - 2026-09-08
-* Added the elements introduced by the EN 16931:2026 syntax bindings (UBL 2.5 and CII D25A) to both stylesheets. UBL: `cac:Annotation/cbc:AnnotationContent`, `cac:DeliveryNoteDocumentReference/cbc:ID`, `cac:DocumentReference/cbc:ID`, `cac:OrderReference/cbc:SalesOrderID`. CII: `ram:BuyerReferenceID` (renamed from `ram:BuyerReference` in D25A) and `ram:DeliveryNoteReferencedDocument/ram:IssuerAssignedID`.
-* Closed further gaps that existed in both editions. UBL: `cbc:AccountingCost`, `cbc:AccountingCostCode`, `cbc:DocumentDescription`, `cac:ExternalReference/cbc:URI` and the `@filename` of the embedded binary object. CII: `ram:CreditorReferenceID`, `ram:DirectDebitMandateID`, `ram:SpecifiedProcuringProject`, `ram:ReceivableSpecifiedTradeAccountingAccount/ram:ID`, `ram:PayableSpecifiedTradeAccountingAccount/ram:ID`, `ram:SpecifiedTradePaymentTerms/ram:Description`, `ram:AdditionalReferencedDocument/ram:Name`, `ram:AdditionalReferencedDocument/ram:URIID` and the `@filename` of the attachment.
-* The prefix of all replacement values is now configurable via the XSLT parameter `anonymization-prefix`, the new `XMLAnonymizer` constructor parameter and the new CLI option `-p` / `--prefix`. The default value `ANONYMIZED` is unchanged. Its case is normalized per context: upper case for identifiers (`ANONYMIZED-DOC-ID`), mixed case for human readable texts (`Anonymized Party`) and lower case for mail addresses, URLs and filenames (`anonymized@example.com`).
+* Added the elements introduced by the EN 16931:2026 syntax bindings (UBL 2.5 and CII D25A) to both stylesheets.
+  UBL: `cac:Annotation/cbc:AnnotationContent`, `cac:DeliveryNoteDocumentReference/cbc:ID`, `cac:DocumentReference/cbc:ID`, `cac:OrderReference/cbc:SalesOrderID`.
+  CII: `ram:BuyerReferenceID` (renamed from `ram:BuyerReference` in D25A) and `ram:DeliveryNoteReferencedDocument/ram:IssuerAssignedID`.
+* Closed further gaps that existed in both editions.
+  UBL: `cbc:AccountingCost`, `cbc:AccountingCostCode`, `cbc:DocumentDescription`, `cac:ExternalReference/cbc:URI` and the `@filename` of the embedded binary object.
+  CII: `ram:CreditorReferenceID`, `ram:DirectDebitMandateID`, `ram:SpecifiedProcuringProject`, `ram:ReceivableSpecifiedTradeAccountingAccount/ram:ID`, `ram:PayableSpecifiedTradeAccountingAccount/ram:ID`, `ram:SpecifiedTradePaymentTerms/ram:Description`, `ram:AdditionalReferencedDocument/ram:Name`, `ram:AdditionalReferencedDocument/ram:URIID` and the `@filename` of the attachment.
+* The prefix of all replacement values is now configurable via the XSLT parameter `anonymization-prefix`, the new `XMLAnonymizer` constructor parameter and the new CLI option `-p` / `--prefix`.
+  The default value `ANONYMIZED` is unchanged.
+  Its case is normalized per context: upper case for identifiers (`ANONYMIZED-DOC-ID`), mixed case for human readable texts (`Anonymized Party`) and lower case for mail addresses, URLs and filenames (`anonymized@example.com`).
 * Harmonized the textual replacement values: the ones that previously read `Anonymous ...` now read `Anonymized ...` (`Anonymous Party` became `Anonymized Party`, `anonymous@example.com` became `anonymized@example.com`, and so on).
-* Renamed the enum constant `EAnonymizationFormat.UBL_21` to `EAnonymizationFormat.UBL`, its format ID from `ubl21` to `ubl` and the XSLT stylesheet `xslt/ubl21-anonymize.xslt` to `xslt/ubl-anonymize.xslt`, because they all cover UBL 2.1 as well as UBL 2.5. The renaming of the enum constant and of the stylesheet are backwards incompatible changes. The legacy format ID `ubl21` is still accepted by `EAnonymizationFormat.getFromIDOrNull` and by the CLI option `-f` / `--format`.
+* Renamed the enum constant `EAnonymizationFormat.UBL_21` to `EAnonymizationFormat.UBL`, its format ID from `ubl21` to `ubl` and the XSLT stylesheet `xslt/ubl21-anonymize.xslt` to `xslt/ubl-anonymize.xslt`, because they all cover UBL 2.1 as well as UBL 2.5.
+  The renaming of the enum constant and of the stylesheet are backwards incompatible changes.
+  The legacy format ID `ubl21` is still accepted by `EAnonymizationFormat.getFromIDOrNull` and by the CLI option `-f` / `--format`.
 * The `TransformerFactory` for the XSLT stylesheets is now created via `XMLFactory.createDefaultTransformerFactory ()` of ph-xml, which disallows DOCTYPE declarations as well as the loading of external entities and DTDs.
 
 v1.0.1 - 2026-05-11
-* Restructured the codebase into a multi-module Maven project: `ph-redact` (library) and `ph-redact-cli` (command-line client). The library Maven coordinate `com.helger:ph-redact` is unchanged.
+* Restructured the codebase into a multi-module Maven project: `ph-redact` (library) and `ph-redact-cli` (command-line client).
+  The library Maven coordinate `com.helger:ph-redact` is unchanged.
 * The standalone executable jar was renamed from `ph-redact-full.jar` to `ph-redact-cli-full.jar` and is now produced under `ph-redact-cli/target/`.
 
 v1.0.0 - 2026-04-24

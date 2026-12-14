@@ -14,7 +14,7 @@ mvn test                       # Run all tests
 mvn -Dtest=XMLAnonymizerFuncTest -pl ph-redact test   # Run a single test class
 ```
 
-Requires Java 17+ and Maven. The build produces:
+Requires Java 21+ and Maven. The build produces:
 - `ph-redact/target/ph-redact-<version>.jar` — library jar
 - `ph-redact-cli/target/ph-redact-cli-<version>.jar` — CLI jar (lib only)
 - `ph-redact-cli/target/ph-redact-cli-full.jar` — standalone executable (via maven-shade-plugin)
